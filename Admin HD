@@ -1,0 +1,59 @@
+-- =====================================
+-- CADNAAN_X666 PRO ADMIN (NO KEY) 😈
+-- UserId Verify ONLY
+-- =====================================
+
+local Players = game:GetService("Players")
+local LP = Players.LocalPlayer
+
+-- 🔒 USERID LIST (KU DAR KELIYA CIDDA ADMIN AH)
+local VIP_ADMINS = {
+	123456789, -- << KU BEDEL USERID KAAGA
+	-- 987654321, -- MOD (ikhtiyaar)
+}
+
+-- STATES
+local isAdmin = false
+local role = "GUEST"
+
+-- VERIFY FUNCTION
+for _,id in ipairs(VIP_ADMINS) do
+	if LP.UserId == id then
+		isAdmin = true
+		role = "PRO ADMIN"
+	end
+end
+
+-- BLOCK haddii uusan admin ahayn
+if not isAdmin then
+	warn("❌ ACCESS DENIED")
+	if cmd then
+		cmd.TextEditable = false
+		cmd.PlaceholderText = "🔒 ADMIN ONLY"
+	end
+	if adminBtn then
+		adminBtn.Text = "🔒 LOCKED"
+		adminBtn.AutoButtonColor = false
+	end
+	return
+end
+
+-- HADDII UU ADMIN YAHAY
+print("✅ VERIFIED "..role)
+title.Text = "😈 CADNAAN_X666 | "..role
+
+-- CmdBar protection
+cmd.FocusLost:Connect(function(enter)
+	if not enter then return end
+	if not isAdmin then
+		cmd.Text = ""
+		return
+	end
+	-- 👉 commands-kaaga HALKAN AYAY SHAQEYNAYAAN
+end)
+
+-- Admin list protection
+adminBtn.MouseButton1Click:Connect(function()
+	if not isAdmin then return end
+	adminList.Visible = not adminList.Visible
+end)
